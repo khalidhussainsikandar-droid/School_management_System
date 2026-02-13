@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - School Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        .sidebar { min-height: 100vh; background: linear-gradient(180deg, #1e3a5f 0%, #0d2137 100%); }
+        .sidebar .nav-link { color: rgba(255,255,255,.8); padding: .75rem 1rem; }
+        .sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,.1); }
+        .sidebar .nav-link.active { color: #fff; background: rgba(255,255,255,.15); }
+        .main-content { background: #f8f9fa; }
+        .card { border: none; box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,.075); }
+        .brand { font-weight: 700; color: #fff !important; font-size: 1.25rem; }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                    <div class="position-sticky pt-3">
+                        <a class="navbar-brand px-3 mb-3 brand" asp-controller="Home" asp-action="Index">SMS</a>
+                        <hr class="border-secondary" />
+                        <ul class="nav flex-column">
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-grid me-2"></i>Dashboard</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Students" asp-action="Index"><i class="bi bi-people me-2"></i>Students</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Classes" asp-action="Index"><i class="bi bi-journal-text me-2"></i>Classes</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Teachers" asp-action="Index"><i class="bi bi-person-badge me-2"></i>Teachers</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Fees" asp-action="Index"><i class="bi bi-currency-dollar me-2"></i>Fees</a></li>
+                            }
+                            @if (User.IsInRole("Teacher"))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-area="Teacher" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-grid me-2"></i>Dashboard</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Teacher" asp-controller="Attendance" asp-action="Index"><i class="bi bi-calendar-check me-2"></i>Attendance</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Teacher" asp-controller="Exams" asp-action="Index"><i class="bi bi-journal-text me-2"></i>Exams & Grades</a></li>
+                            }
+                            @if (User.IsInRole("Student"))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-area="Student" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-grid me-2"></i>Dashboard</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Student" asp-controller="Attendance" asp-action="Index"><i class="bi bi-calendar-check me-2"></i>Attendance</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Student" asp-controller="Grades" asp-action="Index"><i class="bi bi-award me-2"></i>Grades</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Student" asp-controller="Timetable" asp-action="Index"><i class="bi bi-calendar-week me-2"></i>Timetable</a></li>
+                            }
+                            @if (User.IsInRole("Parent"))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-area="Parent" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-grid me-2"></i>Dashboard</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Parent" asp-controller="Students" asp-action="Index"><i class="bi bi-people me-2"></i>My Children</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Parent" asp-controller="Attendance" asp-action="Index"><i class="bi bi-calendar-check me-2"></i>Attendance</a></li>
+                                <li class="nav-item"><a class="nav-link" asp-area="Parent" asp-controller="Fees" asp-action="Index"><i class="bi bi-currency-dollar me-2"></i>Fees</a></li>
+                            }
+                        </ul>
+                    </div>
+                </nav>
+            }
+            <main class="col-md-9 ms-sm-auto col-lg-10 main-content px-4 py-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">@ViewData["Title"]</h4>
+                    <partial name="_LoginPartial" />
+                </div>
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["Success"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">@TempData["Error"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,42 @@
+@model List<School_management_System.Models.Fee>
+@{
+    ViewData["Title"] = "Fee Management";
+}
+
+<div class="card">
+    <div class="card-header"><h5 class="mb-0">Fee Records</h5></div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Student</th>
+                    <th>Fee Type</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Paid</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    var paid = f.Payments?.Sum(p => p.Amount) ?? 0;
+                    var total = f.Amount + f.LateFeeAmount;
+                    var status = paid >= total ? "Paid" : (paid > 0 ? "Partial" : "Pending");
+                    <tr>
+                        <td>@f.Student?.FullName</td>
+                        <td>@f.FeeType</td>
+                        <td>@total.ToString("C2")</td>
+                        <td>@f.DueDate.ToString("MMM dd, yyyy")</td>
+                        <td><span class="badge bg-@(status == "Paid" ? "success" : status == "Partial" ? "warning" : "danger")">@status</span></td>
+                        <td>@paid.ToString("C2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (Model.Count == 0)
+        {
+            <div class="p-4 text-center text-muted">No fee records. Add fees from the student detail page.</div>
+        }
+    </div>
+</div>

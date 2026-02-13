@@ -1,0 +1,88 @@
+@model School_management_System.ViewModels.StudentViewModel
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div class="card" style="max-width:600px">
+    <div class="card-header"><h5 class="mb-0">Edit Student</h5></div>
+    <div class="card-body">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DateOfBirth" class="form-label"></label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Gender" class="form-label"></label>
+                    <select asp-for="Gender" class="form-select">
+                        <option value="">-- Select --</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Photo" class="form-label"></label>
+                @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                {
+                    <p class="text-muted small">Current: <img src="~/uploads/students/@Model.PhotoPath" alt="" style="max-height:50px" /></p>
+                }
+                <input asp-for="Photo" type="file" accept=".jpg,.jpeg,.png,.gif" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Class</label>
+                <select name="classId" class="form-select">
+                    <option value="">-- Not assigned --</option>
+                    @{
+                        var classes = ViewBag.Classes as IEnumerable<dynamic> ?? Array.Empty<dynamic>();
+                        foreach (var c in classes)
+                        {
+                            var isSelected = Model.ClassId != null && (int)c.Id == Model.ClassId;
+                            <option value="@c.Id" selected="@isSelected">@c.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-3 form-check">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label"></label>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

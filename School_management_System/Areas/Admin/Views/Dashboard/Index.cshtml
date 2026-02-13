@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Total Students</h6>
+                        <h3 class="mb-0">@ViewBag.TotalStudents</h3>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-3"><i class="bi bi-people fs-4 text-primary"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Total Teachers</h6>
+                        <h3 class="mb-0">@ViewBag.TotalTeachers</h3>
+                    </div>
+                    <div class="bg-success bg-opacity-10 rounded-circle p-3"><i class="bi bi-person-badge fs-4 text-success"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Total Classes</h6>
+                        <h3 class="mb-0">@ViewBag.TotalClasses</h3>
+                    </div>
+                    <div class="bg-info bg-opacity-10 rounded-circle p-3"><i class="bi bi-journal-text fs-4 text-info"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Fee Pending</h6>
+                        <h3 class="mb-0 text-danger">@(((decimal)ViewBag.TotalPending).ToString("C0"))</h3>
+                    </div>
+                    <div class="bg-warning bg-opacity-10 rounded-circle p-3"><i class="bi bi-currency-dollar fs-4 text-warning"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0">Fee Summary</h5></div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr><td>Total Fee Amount</td><td class="text-end">@(((decimal)ViewBag.TotalFeeAmount).ToString("C2"))</td></tr>
+                    <tr><td>Total Paid</td><td class="text-end text-success">@(((decimal)ViewBag.TotalPaid).ToString("C2"))</td></tr>
+                    <tr><td>Total Pending</td><td class="text-end text-danger">@(((decimal)ViewBag.TotalPending).ToString("C2"))</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0">Attendance Today</h5></div>
+            <div class="card-body">
+                <p class="mb-1"><i class="bi bi-check-circle text-success me-2"></i>Present: <strong>@ViewBag.PresentToday</strong></p>
+                <p class="mb-0"><i class="bi bi-x-circle text-danger me-2"></i>Absent: <strong>@ViewBag.AbsentToday</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
