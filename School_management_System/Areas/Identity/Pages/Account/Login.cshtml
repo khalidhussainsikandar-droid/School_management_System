@@ -1,0 +1,226 @@
+@page
+@model LoginModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - School Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --dark-blue: #0a58ca;
+            --gradient-bg: linear-gradient(135deg, #1e3a5f 0%, #0d47a1 50%, #1565c0 100%);
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .login-wrapper { min-height: 100vh; display: flex; }
+        .login-left {
+            flex: 1;
+            background: var(--gradient-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-left::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .login-left-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            color: #fff;
+        }
+        .login-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,.1);
+            padding: 2.5rem;
+            animation: fadeInUp 0.5s ease;
+        }
+        @@keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .login-logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .login-logo i { font-size: 3rem; color: var(--primary-blue); }
+        .form-control, .form-select {
+            border-radius: 0.5rem;
+            padding: 0.65rem 1rem;
+            border: 1px solid #e2e8f0;
+        }
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        }
+        .input-group-text {
+            border-radius: 0 0.5rem 0.5rem 0;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: none;
+        }
+        .input-group .form-control {
+            border-right: none;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+        .input-group .form-control:focus + .input-group-text,
+        .input-group .form-control:focus { border-color: var(--primary-blue); }
+        .btn-login {
+            background: var(--primary-blue);
+            border: none;
+            padding: 0.75rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+        .btn-login:hover {
+            background: var(--dark-blue);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+        }
+        .password-toggle { cursor: pointer; color: #64748b; }
+        .password-toggle:hover { color: #0d6efd; }
+        .footer-login {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        .school-illus { font-size: 8rem; opacity: 0.9; }
+        @@media (max-width: 991px) {
+            .login-left { display: none; }
+            .login-right { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <!-- Left: Illustration / Gradient -->
+        <div class="login-left d-none d-lg-flex">
+            <div class="login-left-content">
+                <div class="mb-4">
+                    <i class="bi bi-mortarboard-fill school-illus"></i>
+                </div>
+                <h2 class="fw-bold mb-3">School Management System</h2>
+                <p class="lead opacity-90 mb-0">Smart Digital Solution for Modern Schools</p>
+                <p class="mt-3 small opacity-75">Manage students, attendance, exams, fees, and communication—all in one secure platform.</p>
+            </div>
+        </div>
+
+        <!-- Right: Login Form -->
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-logo">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    <h4 class="mt-2 mb-0 fw-bold text-dark">School Management System</h4>
+                    <p class="text-muted small mt-1">Login to access your dashboard</p>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage) || (ViewData["ErrorMessage"] != null))
+                {
+                    <div class="alert alert-danger py-2 small" role="alert">
+                        @(Model.ErrorMessage ?? ViewData["ErrorMessage"]?.ToString())
+                    </div>
+                }
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success py-2 small" role="alert">@TempData["Success"]</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger py-2 small" role="alert">@TempData["Error"]</div>
+                }
+
+                <form method="post" asp-route-returnUrl="@Model.ReturnUrl" id="loginForm">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label fw-medium">Email address</label>
+                        <input asp-for="Input.Email" class="form-control" placeholder="name@school.com" autocomplete="username" />
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label fw-medium">Password</label>
+                        <div class="input-group">
+                            <input asp-for="Input.Password" class="form-control" placeholder="Enter your password" id="passwordInput" autocomplete="current-password" />
+                            <span class="input-group-text password-toggle" id="togglePassword" title="Show/Hide password">
+                                <i class="bi bi-eye" id="toggleIcon"></i>
+                            </span>
+                        </div>
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input asp-for="Input.RememberMe" class="form-check-input" />
+                        <label asp-for="Input.RememberMe" class="form-check-label small"></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-login w-100">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center small">
+                    <a asp-page="./ForgotPassword" class="text-decoration-none">Forgot your password?</a>
+                    <span class="mx-2 text-muted">|</span>
+                    <a asp-controller="Home" asp-action="Index" asp-area="" class="text-decoration-none">Back to Home</a>
+                </div>
+
+                <div class="footer-login">
+                    <p class="mb-1">University of Education – Department of Information Sciences</p>
+                    <p class="mb-1">Developed By: Sikander & Team</p>
+                    <p class="mb-0">© Copyright 2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        document.getElementById('togglePassword')?.addEventListener('click', function() {
+            const input = document.getElementById('passwordInput');
+            const icon = document.getElementById('toggleIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,12 +1,261 @@
 @{
+    Layout = "_LandingLayout";
     ViewData["Title"] = "Home";
 }
 
-<div class="text-center py-5">
-    <h1 class="display-4">School Management System</h1>
-    <p class="lead text-muted">Welcome to our school management portal. Please log in to access your dashboard.</p>
-    <div class="mt-4">
-        <a class="btn btn-primary btn-lg me-2" asp-area="Identity" asp-page="/Account/Login">Login</a>
-        <a class="btn btn-outline-secondary btn-lg" asp-area="Identity" asp-page="/Account/Register">Register</a>
+<!-- 1. Hero Section -->
+<section class="hero-section d-flex align-items-center text-white">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1 class="display-3 fw-bold mb-4" style="text-shadow: 0 2px 20px rgba(0,0,0,.2);">
+                    Welcome to School Management System
+                </h1>
+                <p class="lead mb-4 opacity-90" style="font-size: 1.2rem; line-height: 1.8;">
+                    A complete digital platform for managing students, attendance, exams, fees, and communication between Admin, Teachers, Students, and Parents.
+                </p>
+                <p class="h5 text-white-50 mb-4">Smart Digital Solution for Modern Schools</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-light btn-lg px-4 py-3 rounded-pill btn-glow fw-semibold">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                    </a>
+                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-semibold border-2">
+                        <i class="bi bi-rocket-takeoff me-2"></i>Get Started
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+                <div class="rounded-4 bg-white bg-opacity-10 p-5" style="backdrop-filter: blur(10px);">
+                    <i class="bi bi-mortarboard-fill" style="font-size: 8rem; opacity: 0.9;"></i>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+
+<!-- 2. Features Section -->
+<section id="features" class="py-5" style="background: var(--gradient-soft);">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark mb-3">Powerful Features</h2>
+            <p class="lead text-muted">Everything you need to run a modern school efficiently</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon bg-primary bg-opacity-10 text-primary mb-3">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Student Record Management</h5>
+                    <p class="text-muted mb-0 small">Maintain complete student profiles with photos, contact info, and enrollment details in one secure place.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon bg-success bg-opacity-10 text-success mb-3">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Attendance Tracking</h5>
+                    <p class="text-muted mb-0 small">Track daily and monthly attendance with bulk marking. Parents receive instant absence alerts via email.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon bg-info bg-opacity-10 text-info mb-3">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Exam & Grade Management</h5>
+                    <p class="text-muted mb-0 small">Create exams, enter grades with GPA or percentage support. Generate report cards and performance reports.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon bg-warning bg-opacity-10 text-warning mb-3">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Fee Management</h5>
+                    <p class="text-muted mb-0 small">Handle fee records, partial payments, late fee calculation. Generate receipts and export reports to PDF/Excel.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon bg-danger bg-opacity-10 text-danger mb-3">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Notifications & Alerts</h5>
+                    <p class="text-muted mb-0 small">Automatic email alerts for absences and fee reminders. SMS integration structure ready for future use.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon bg-secondary bg-opacity-10 text-secondary mb-3">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Reporting System</h5>
+                    <p class="text-muted mb-0 small">Student reports, fee summaries, attendance overview, and performance analytics with PDF and Excel export.</p>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="card feature-card p-4 border-primary border-2">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="feature-icon bg-primary text-white">
+                                <i class="bi bi-grid-3x3-gap-fill"></i>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h5 class="fw-bold mb-2">Role-based Dashboards</h5>
+                            <p class="text-muted mb-0">Separate dashboards for Admin, Teacher, Student, and Parent—each with tailored features and access control.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. User Roles Section -->
+<section id="roles" class="py-5 bg-white">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark mb-3">User Roles</h2>
+            <p class="lead text-muted">Designed for every stakeholder in the education ecosystem</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card role-card">
+                    <div class="card-header bg-primary text-white py-4 text-center">
+                        <i class="bi bi-shield-lock-fill fs-1"></i>
+                        <h5 class="mt-2 mb-0">Admin</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-0">Manage students, classes, teachers, fees, and reports. Full system control with dashboard, user management, and export capabilities.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card role-card">
+                    <div class="card-header bg-success text-white py-4 text-center">
+                        <i class="bi bi-person-badge-fill fs-1"></i>
+                        <h5 class="mt-2 mb-0">Teacher</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-0">View assigned classes, mark attendance, create exams, enter grades. Generate attendance and grade reports for students.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card role-card">
+                    <div class="card-header bg-info text-white py-4 text-center">
+                        <i class="bi bi-person-video2 fs-1"></i>
+                        <h5 class="mt-2 mb-0">Student</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-0">View attendance history, exam results, download report card and timetable as PDF. Access notifications and academic info.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card role-card">
+                    <div class="card-header bg-warning text-dark py-4 text-center">
+                        <i class="bi bi-people-fill fs-1"></i>
+                        <h5 class="mt-2 mb-0">Parent</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-0">View linked children's info, attendance, report cards. Receive absence alerts and fee reminders via email.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Why Choose Us Section -->
+<section id="why" class="py-5" style="background: var(--gradient-soft);">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark mb-3">Why Choose Us</h2>
+            <p class="lead text-muted">Built with security, performance, and scalability in mind</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="why-item text-center">
+                    <i class="bi bi-shield-check text-primary fs-1 mb-3"></i>
+                    <h5 class="fw-bold">Secure System</h5>
+                    <p class="text-muted small mb-0">JWT authentication, HTTPS, role-based authorization. Protection against CSRF, XSS, and SQL injection.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-item text-center">
+                    <i class="bi bi-lightning-charge text-warning fs-1 mb-3"></i>
+                    <h5 class="fw-bold">Fast Performance</h5>
+                    <p class="text-muted small mb-0">Optimized queries, async operations. Dashboard loads under 3 seconds for a smooth experience.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-item text-center">
+                    <i class="bi bi-cloud-arrow-up text-info fs-1 mb-3"></i>
+                    <h5 class="fw-bold">Cloud Scalable</h5>
+                    <p class="text-muted small mb-0">Designed for Azure, AWS, or any cloud. Scale as your school grows without redesign.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-item text-center">
+                    <i class="bi bi-database-check text-success fs-1 mb-3"></i>
+                    <h5 class="fw-bold">Data Backup & Recovery</h5>
+                    <p class="text-muted small mb-0">Structured database backup strategy. Your data is safe and recoverable when you need it.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="why-item text-center">
+                    <i class="bi bi-phone text-primary fs-1 mb-3"></i>
+                    <h5 class="fw-bold">Mobile Responsive</h5>
+                    <p class="text-muted small mb-0">Works seamlessly on phones, tablets, and desktops. Bootstrap 5 responsive design.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Call To Action Section -->
+<section class="cta-section py-5">
+    <div class="container py-5 text-center text-white">
+        <h2 class="display-5 fw-bold mb-4">Start Managing Your School Digitally Today</h2>
+        <p class="lead mb-4 opacity-90">Join hundreds of schools using SMS to streamline their operations.</p>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-light btn-lg px-5 py-3 rounded-pill btn-glow fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login Now
+        </a>
+    </div>
+</section>
+
+<!-- 6. Footer Section -->
+<footer id="contact" class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h6 class="text-white fw-bold mb-3">About Project</h6>
+                <p class="small">School Management System (SMS) — A smart digital solution for modern schools. Manage students, attendance, fees, and more in one platform.</p>
+            </div>
+            <div class="col-md-2">
+                <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a asp-area="Identity" asp-page="/Account/Login">Login</a></li>
+                    <li class="mb-2"><a href="#features">Features</a></li>
+                    <li class="mb-2"><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white fw-bold mb-3">University of Education</h6>
+                <p class="small mb-0">Department of Information Sciences</p>
+            </div>
+            <div class="col-md-2">
+                <h6 class="text-white fw-bold mb-3">Developed By</h6>
+                <p class="small mb-0">Sikander & Team</p>
+            </div>
+        </div>
+        <hr class="border-secondary my-4" />
+        <div class="text-center small">
+            <p class="mb-0">&copy; Copyright 2026 - School Management System. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

@@ -101,4 +101,4 @@ School_management_System/
 
 ## License
 
-Educational project. Use as needed.
+Education University of Education (Multan)

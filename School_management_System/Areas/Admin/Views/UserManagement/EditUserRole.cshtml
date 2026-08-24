@@ -1,0 +1,82 @@
+@model School_management_System.ViewModels.EditUserRoleViewModel
+@{
+    ViewData["Title"] = "Edit User Roles";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-semibold"><i class="bi bi-person-gear me-2"></i>Edit Roles: @Model.Email</h5>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Back to List</a>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row mb-4">
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">@Model.Email</dd>
+                    <dt class="col-sm-3">Full Name</dt>
+                    <dd class="col-sm-9">@(Model.FullName ?? "-")</dd>
+                    <dt class="col-sm-3">Current Roles</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.CurrentRoles.Count > 0)
+                        {
+                            foreach (var role in Model.CurrentRoles)
+                            {
+                                <span class="badge me-1 mb-1 @(role == "Admin" ? "bg-danger" : role == "Teacher" ? "bg-primary" : role == "Student" ? "bg-info" : role == "Parent" ? "bg-warning text-dark" : "bg-secondary")">
+                                    @role
+                                    @if (!(Model.IsDefaultAdmin && role == "Admin"))
+                                    {
+                                        <form asp-action="RemoveRole" method="post" class="d-inline ms-1" onsubmit="return confirm('Remove @role role?');">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="userId" value="@Model.UserId" />
+                                            <input type="hidden" name="role" value="@role" />
+                                            <button type="submit" class="badge bg-transparent border-0 p-0 text-white" style="cursor:pointer;" title="Remove role">&times;</button>
+                                        </form>
+                                    }
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">No roles assigned</span>
+                        }
+                    </dd>
+                </dl>
+
+                <hr />
+
+                <h6 class="fw-semibold mb-3">Assign New Role</h6>
+                <form asp-action="AssignRole" method="post" class="d-flex gap-2 align-items-end flex-wrap">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="userId" value="@Model.UserId" />
+                    <div class="flex-grow-1" style="min-width: 180px;">
+                        <select name="role" class="form-select">
+                            <option value="">-- Select role to assign --</option>
+                            @{
+                                var roles = ViewBag.Roles as List<Microsoft.AspNetCore.Identity.IdentityRole> ?? new List<Microsoft.AspNetCore.Identity.IdentityRole>();
+                                var currentRoles = Model.CurrentRoles;
+                                foreach (var r in roles)
+                                {
+                                    if (r.Name != null && !currentRoles.Contains(r.Name))
+                                    {
+                                        <option value="@r.Name">@r.Name</option>
+                                    }
+                                }
+                            }
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-plus-lg me-1"></i>Assign Role
+                    </button>
+                </form>
+
+                @if (Model.IsDefaultAdmin)
+                {
+                    <div class="alert alert-warning mt-3 py-2 small mb-0">
+                        <i class="bi bi-exclamation-triangle me-1"></i>This is the main administrator account. The Admin role cannot be removed.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
